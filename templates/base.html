@@ -4,11 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}BrigadaUSA{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="{% url 'home' %}">BrigadaUSA</a>
+    <header class="site-header">
+        <nav class="nav container">
+            <a class="brand" href="{% url 'home' %}">BrigadaUSA</a>
+            <div class="nav-links">
+                <a href="#features">Какво има тук</a>
+                <a href="#about">За BrigadaUSA</a>
+            </div>
+            <a class="nav-button" href="#features">Виж наоколо <span aria-hidden="true">↘</span></a>
         </nav>
     </header>
 
@@ -16,8 +23,12 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer>
-        <p>BrigadaUSA · Work · Travel · Connect</p>
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <a class="brand footer-brand" href="{% url 'home' %}">BrigadaUSA</a>
+            <p>Работа, пътувания и хора, които те разбират.</p>
+            <p>© 2026 BrigadaUSA</p>
+        </div>
     </footer>
 </body>
 </html>

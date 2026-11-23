@@ -3,19 +3,63 @@
 {% block title %}BrigadaUSA | Начало{% endblock %}
 
 {% block content %}
-<section>
-    <h1>Твоето Work and Travel лято започва тук</h1>
-    <p>Планирай бюджета и пътуванията си, разглеждай работни оферти и се свързвай с други участници.</p>
-    <a href="#features">Разгледай възможностите</a>
+<section class="hero">
+    <div class="container hero-layout">
+        <div class="hero-content">
+            <p class="eyebrow">НАРЪЧНИК ЗА WORK AND TRAVEL</p>
+            <h1>Лято в САЩ?<br><em>Хайде да го планираме.</em></h1>
+            <p class="hero-description">Работни оферти, бюджет, пътувания и съвети от хора, които заминават като теб.</p>
+            <a class="text-link" href="#features">Погледни наоколо <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="summer-art" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="summer-card">
+                <span>SUMMER 2026</span>
+                <strong>United<br>States</strong>
+                <small>work · travel · friends</small>
+            </div>
+            <div class="sparkle sparkle-one">✳</div>
+            <div class="sparkle sparkle-two">✳</div>
+        </div>
+    </div>
 </section>
 
-<section id="features">
-    <h2>Какво можеш да правиш</h2>
-    <ul>
-        <li>Следи приходи, разходи и спестявания</li>
-        <li>Планирай пътувания и разглеждай дестинации</li>
-        <li>Намирай сезонни работни оферти</li>
-        <li>Общувай с други участници в програмата</li>
-    </ul>
+<section class="features section" id="features">
+    <div class="container feature-layout">
+        <div class="section-heading">
+            <p class="eyebrow">ЗА ЛЯТОТО ТИ</p>
+            <h2>Полезните неща,<br>на едно място.</h2>
+        </div>
+        <div class="feature-list">
+            <article class="feature-row">
+                <span class="feature-number">01</span>
+                <div><h3>Работа</h3><p>Разгледай сезонни позиции и си запази тези, които ти допадат.</p></div>
+                <span class="feature-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="feature-row">
+                <span class="feature-number">02</span>
+                <div><h3>Бюджет</h3><p>Записвай какво изкарваш и за какво харчиш.</p></div>
+                <span class="feature-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="feature-row">
+                <span class="feature-number">03</span>
+                <div><h3>Пътувания</h3><p>Събирай идеи за места и планирай следващата спирка.</p></div>
+                <span class="feature-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="feature-row">
+                <span class="feature-number">04</span>
+                <div><h3>Хора</h3><p>Намери други участници, с които да споделиш преживяването.</p></div>
+                <span class="feature-arrow" aria-hidden="true">↗</span>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="about section" id="about">
+    <div class="container about-content">
+        <p class="eyebrow">ЗАЩО BRIGADAUSA</p>
+        <h2>Ще има доста за мислене.<br>Поне всичко важно ще е събрано тук.</h2>
+        <p>Място за подготовката, дребните планове и големите истории от Work and Travel.</p>
+    </div>
 </section>
 {% endblock %}
