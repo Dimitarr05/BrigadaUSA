@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация | BrigadaUSA{% endblock %}
+
+{% block content %}
+<section class="account-page">
+    <div class="account-panel">
+        <p class="eyebrow">РАДВАМЕ СЕ, ЧЕ СИ ТУК</p>
+        <h1>Създай профил</h1>
+        <p class="account-intro">Направи си профил, за да планираш лятото си и да се свържеш с други участници.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="account-submit" type="submit">Регистрация</button>
+        </form>
+        <p class="account-switch">Имаш профил? <a href="{% url 'login' %}">Влез тук</a></p>
+    </div>
+</section>
+{% endblock %}

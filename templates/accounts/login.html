@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Вход | BrigadaUSA{% endblock %}
+
+{% block content %}
+<section class="account-page">
+    <div class="account-panel">
+        <p class="eyebrow">ОТНОВО СИ ТУК</p>
+        <h1>Вход</h1>
+        <p class="account-intro">Влез в профила си и продължи с плановете за лятото.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+            <button class="account-submit" type="submit">Вход</button>
+        </form>
+        <p class="account-switch">Нямаш профил? <a href="{% url 'register' %}">Създай си</a></p>
+    </div>
+</section>
+{% endblock %}
