@@ -359,6 +359,243 @@ h3 {
     font-size: 12px;
 }
 
+.jobs-page {
+    min-height: 70vh;
+    padding: 64px 0 86px;
+    background: #fff;
+}
+
+.page-title {
+    margin-bottom: 12px;
+    color: var(--blue-dark);
+    font-size: clamp(36px, 5vw, 54px);
+    letter-spacing: -1.5px;
+}
+
+.page-intro {
+    margin-bottom: 30px;
+    color: var(--muted);
+}
+
+.job-search {
+    display: grid;
+    grid-template-columns: 1fr 0.7fr auto;
+    align-items: end;
+    gap: 14px;
+    margin-bottom: 32px;
+    padding: 20px;
+    background: var(--blue-soft);
+}
+
+.job-search label {
+    display: block;
+    color: var(--blue-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.job-search label span {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.job-search input,
+.job-search select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--ink);
+    background: #fff;
+    font: inherit;
+}
+
+.search-button {
+    min-height: 42px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 3px;
+    color: #fff;
+    background: var(--blue);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.search-button:hover {
+    background: var(--blue-dark);
+}
+
+.offer-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.offer-card {
+    display: flex;
+    min-height: 225px;
+    flex-direction: column;
+    padding: 21px;
+    border: 1px solid var(--line);
+    background: #fff;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.offer-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-2px);
+}
+
+.offer-card-top,
+.offer-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.offer-category,
+.housing-label {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.housing-label {
+    color: #417647;
+}
+
+.offer-card h2 {
+    margin: 17px 0 5px;
+    color: var(--blue-dark);
+    font-size: 22px;
+}
+
+.offer-employer,
+.offer-location {
+    margin: 0 0 5px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.offer-card-bottom {
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.offer-card-bottom strong {
+    color: var(--orange);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+}
+
+.offer-card-bottom strong span {
+    color: var(--muted);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.offer-link {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.empty-offers {
+    grid-column: 1 / -1;
+    padding: 40px 20px;
+    border: 1px dashed #bfd3e4;
+    color: var(--muted);
+    text-align: center;
+}
+
+.empty-offers h2 {
+    margin-bottom: 8px;
+    color: var(--blue-dark);
+}
+
+.empty-offers p {
+    margin-bottom: 0;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.job-detail {
+    max-width: 820px;
+    padding: 34px;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.job-detail .eyebrow {
+    margin-bottom: 12px;
+}
+
+.detail-employer {
+    margin-bottom: 4px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.detail-location {
+    margin-bottom: 25px;
+    color: var(--muted);
+}
+
+.detail-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 17px;
+    background: var(--blue-soft);
+}
+
+.detail-facts div {
+    display: flex;
+    min-width: 145px;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.detail-facts span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.detail-facts strong {
+    color: var(--blue-dark);
+    font-size: 14px;
+}
+
+.detail-description,
+.detail-dates {
+    margin-top: 28px;
+}
+
+.detail-description h2,
+.detail-dates h2 {
+    margin-bottom: 10px;
+    color: var(--blue-dark);
+    font-size: 23px;
+}
+
+.detail-description p,
+.detail-dates p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
 .account-page {
     min-height: 65vh;
     padding: 64px 20px;
@@ -519,6 +756,31 @@ h3 {
         align-items: flex-start;
         flex-direction: column;
         gap: 10px;
+    }
+
+    .jobs-page {
+        padding: 48px 0 64px;
+    }
+
+    .job-search {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .search-button {
+        width: 100%;
+    }
+
+    .offer-list {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-card {
+        min-height: 205px;
+    }
+
+    .job-detail {
+        padding: 24px 19px;
     }
 
     .account-page {

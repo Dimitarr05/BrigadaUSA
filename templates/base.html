@@ -12,8 +12,9 @@
         <nav class="nav container">
             <a class="brand" href="{% url 'home' %}">BrigadaUSA</a>
             <div class="nav-links">
-                <a href="#features">Какво има тук</a>
-                <a href="#about">За BrigadaUSA</a>
+                <a href="{% url 'home' %}#features">Какво има тук</a>
+                <a href="{% url 'job_list' %}">Работни оферти</a>
+                <a href="{% url 'home' %}#about">За BrigadaUSA</a>
             </div>
             <div class="nav-account">
                 {% if user.is_authenticated %}
