@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Редакция{% else %}Нова публикация{% endif %} | BrigadaUSA{% endblock %}
+
+{% block content %}
+<section class="community-page">
+    <div class="container">
+        <div class="community-form-panel">
+            <p class="eyebrow">ОБЩЕСТВО</p>
+            <h1 class="page-title">{% if object %}Редактирай публикацията{% else %}Нова публикация{% endif %}</h1>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="community-form-actions">
+                    <button class="community-button" type="submit">Запази</button>
+                    {% if object %}
+                        <a class="cancel-link" href="{% url 'post_detail' object.pk %}">Отказ</a>
+                    {% else %}
+                        <a class="cancel-link" href="{% url 'post_list' %}">Отказ</a>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

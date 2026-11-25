@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Изтриване на публикация | BrigadaUSA{% endblock %}
+
+{% block content %}
+<section class="community-page">
+    <div class="container">
+        <div class="community-form-panel delete-panel">
+            <p class="eyebrow">ПОТВЪРЖДЕНИЕ</p>
+            <h1 class="page-title">Изтриване на публикация</h1>
+            <p>Сигурен ли си, че искаш да изтриеш „{{ object.title }}“?</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="community-form-actions">
+                    <button class="delete-button" type="submit">Да, изтрий</button>
+                    <a class="cancel-link" href="{% url 'post_detail' object.pk %}">Отказ</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

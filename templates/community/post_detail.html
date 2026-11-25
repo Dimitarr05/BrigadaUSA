@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} | BrigadaUSA{% endblock %}
+
+{% block content %}
+<section class="community-page">
+    <div class="container">
+        <a class="back-link" href="{% url 'post_list' %}">← Всички публикации</a>
+        <article class="community-detail">
+            <p class="post-meta">{{ post.author.display_name|default:post.author.username }} · {{ post.created_at|date:"j M Y, H:i" }}</p>
+            <h1 class="page-title">{{ post.title }}</h1>
+            <div class="post-body">{{ post.body|linebreaks }}</div>
+            <p class="post-reactions">{{ post.likes.count }} харесвания · {{ post.comments.count }} коментара</p>
+
+            {% if user == post.author %}
+                <div class="post-owner-actions">
+                    <a href="{% url 'post_update' post.pk %}">Редактирай</a>
+                    <a href="{% url 'post_delete' post.pk %}">Изтрий</a>
+                </div>
+            {% endif %}
+
+            <section class="post-comments">
+                <h2>Коментари</h2>
+                {% for comment in post.comments.all %}
+                    <article class="post-comment">
+                        <p class="post-meta">{{ comment.author.display_name|default:comment.author.username }} · {{ comment.created_at|date:"j M Y, H:i" }}</p>
+                        <div>{{ comment.body|linebreaks }}</div>
+                    </article>
+                {% empty %}
+                    <p class="post-empty-comments">Все още няма коментари.</p>
+                {% endfor %}
+            </section>
+        </article>
+    </div>
+</section>
+{% endblock %}

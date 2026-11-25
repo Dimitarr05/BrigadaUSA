@@ -23,5 +23,6 @@ urlpatterns = [
     path('', home, name='home'),
     path('accounts/', include('accounts.urls')),
     path('jobs/', include('jobs.urls')),
+    path('community/', include('community.urls')),
     path('admin/', admin.site.urls),
 ]

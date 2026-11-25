@@ -624,6 +624,238 @@ h3 {
     line-height: 1.7;
 }
 
+.community-page {
+    min-height: 70vh;
+    padding: 64px 0 86px;
+    background: #fff;
+}
+
+.community-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.community-heading .page-intro {
+    margin-bottom: 0;
+}
+
+.community-button {
+    display: inline-block;
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 3px;
+    color: #fff;
+    background: var(--blue);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.community-button:hover {
+    background: var(--blue-dark);
+}
+
+.community-post-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.community-post {
+    padding: 23px;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.post-meta {
+    margin-bottom: 11px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.community-post h2 {
+    margin-bottom: 10px;
+    color: var(--blue-dark);
+    font-size: 25px;
+}
+
+.community-post h2 a:hover {
+    color: var(--blue);
+}
+
+.post-preview,
+.post-body {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.post-list-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+}
+
+.post-list-footer a,
+.post-owner-actions a {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.post-list-footer span,
+.post-reactions {
+    color: var(--muted);
+}
+
+.community-empty {
+    grid-column: 1 / -1;
+    padding: 38px 20px;
+    border: 1px dashed #bfd3e4;
+    color: var(--muted);
+    text-align: center;
+}
+
+.community-empty h2 {
+    color: var(--blue-dark);
+}
+
+.community-detail {
+    max-width: 850px;
+    padding: 34px;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.community-detail .page-title {
+    margin-bottom: 22px;
+}
+
+.post-reactions {
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.post-owner-actions {
+    display: flex;
+    gap: 18px;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.post-owner-actions a:last-child {
+    color: #b54c37;
+}
+
+.post-comments {
+    margin-top: 30px;
+}
+
+.post-comments h2 {
+    color: var(--blue-dark);
+    font-size: 25px;
+}
+
+.post-comment {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.post-empty-comments {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.community-form-panel {
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding: 34px;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.community-form-panel .page-title {
+    font-size: 38px;
+}
+
+.community-form-panel form p {
+    margin-bottom: 17px;
+}
+
+.community-form-panel label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--blue-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.community-form-panel input,
+.community-form-panel textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--ink);
+    font: inherit;
+}
+
+.community-form-panel textarea {
+    resize: vertical;
+}
+
+.community-form-panel .helptext {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.community-form-panel ul {
+    color: #b44732;
+    font-size: 12px;
+}
+
+.community-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.cancel-link {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.delete-panel {
+    max-width: 540px;
+}
+
+.delete-button {
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 3px;
+    color: #fff;
+    background: #b54c37;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
 .account-page {
     min-height: 65vh;
     padding: 64px 20px;
@@ -809,6 +1041,28 @@ h3 {
 
     .job-detail {
         padding: 24px 19px;
+    }
+
+    .community-page {
+        padding: 48px 0 64px;
+    }
+
+    .community-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .community-post-list {
+        grid-template-columns: 1fr;
+    }
+
+    .community-detail,
+    .community-form-panel {
+        padding: 24px 19px;
+    }
+
+    .post-list-footer {
+        flex-direction: column;
     }
 
     .account-page {
