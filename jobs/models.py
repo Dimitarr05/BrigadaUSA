@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
@@ -35,6 +36,12 @@ class JobOffer(models.Model):
     end_date = models.DateField(null=True, blank=True)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    saved_by = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        through="SavedJob",
+        related_name="saved_job_offers",
+        blank=True,
+    )
 
     class Meta:
         ordering = ["state", "city", "title"]
@@ -45,3 +52,29 @@ class JobOffer(models.Model):
 
     def __str__(self):
         return f"{self.title} - {self.employer}"
+
+
+class SavedJob(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="saved_jobs",
+    )
+    job_offer = models.ForeignKey(
+        JobOffer,
+        on_delete=models.CASCADE,
+        related_name="saved_job_entries",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "job_offer"],
+                name="unique_saved_job",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user} saved {self.job_offer}"

@@ -473,6 +473,10 @@ h3 {
     font-size: 22px;
 }
 
+.offer-card h2 a:hover {
+    color: var(--blue);
+}
+
 .offer-employer,
 .offer-location {
     margin: 0 0 5px;
@@ -502,6 +506,30 @@ h3 {
     color: var(--blue);
     font-size: 12px;
     font-weight: 700;
+}
+
+.save-job-form {
+    margin-top: 15px;
+}
+
+.save-job-form button,
+.save-job-link {
+    display: inline-block;
+    padding: 8px 11px;
+    border: 1px solid #f4c3a4;
+    border-radius: 3px;
+    color: #a7502d;
+    background: var(--orange-soft);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.save-job-form button:hover,
+.save-job-link:hover {
+    border-color: var(--orange);
+    background: #ffe4d2;
 }
 
 .empty-offers {

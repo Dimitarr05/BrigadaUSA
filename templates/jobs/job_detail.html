@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job_offer.title }} | BrigadaUSA{% endblock %}
+
+{% block content %}
+<section class="jobs-page">
+    <div class="container">
+        <a class="back-link" href="{% url 'job_list' %}">← Всички оферти</a>
+        <article class="job-detail">
+            <p class="eyebrow">{{ job_offer.get_category_display }}</p>
+            <h1 class="page-title">{{ job_offer.title }}</h1>
+            <p class="detail-employer">{{ job_offer.employer }}</p>
+            <p class="detail-location">{{ job_offer.city }}, {{ job_offer.state }}</p>
+
+            <div class="detail-facts">
+                <div>
+                    <span>Заплащане</span>
+                    <strong>&#36;{{ job_offer.hourly_pay }} / час</strong>
+                </div>
+                <div>
+                    <span>Жилище</span>
+                    <strong>{% if job_offer.housing_available %}Предлага се{% else %}Не е посочено{% endif %}</strong>
+                </div>
+                {% if job_offer.housing_weekly_cost %}
+                    <div>
+                        <span>Цена на седмица</span>
+                        <strong>&#36;{{ job_offer.housing_weekly_cost }}</strong>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="detail-description">
+                <h2>За позицията</h2>
+                <p>{{ job_offer.description|linebreaks }}</p>
+            </div>
+
+            {% if job_offer.start_date or job_offer.end_date %}
+                <div class="detail-dates">
+                    <h2>Период</h2>
+                    <p>
+                        {% if job_offer.start_date %}{{ job_offer.start_date|date:"j M Y" }}{% endif %}
+                        {% if job_offer.start_date and job_offer.end_date %} – {% endif %}
+                        {% if job_offer.end_date %}{{ job_offer.end_date|date:"j M Y" }}{% endif %}
+                    </p>
+                </div>
+            {% endif %}
+        </article>
+    </div>
+</section>
+{% endblock %}
