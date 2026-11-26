@@ -10,7 +10,7 @@
             <p class="post-meta">{{ post.author.display_name|default:post.author.username }} · {{ post.created_at|date:"j M Y, H:i" }}</p>
             <h1 class="page-title">{{ post.title }}</h1>
             <div class="post-body">{{ post.body|linebreaks }}</div>
-            <p class="post-reactions">{{ post.likes.count }} харесвания · {{ post.comments.count }} коментара</p>
+            <p class="post-reactions">{{ post.likes.count }} харесвания · {{ post.comments.count }} коментар/а</p>
 
             {% if user == post.author %}
                 <div class="post-owner-actions">
@@ -29,6 +29,19 @@
                 {% empty %}
                     <p class="post-empty-comments">Все още няма коментари.</p>
                 {% endfor %}
+
+                <div class="comment-form">
+                    <h3>Остави коментар</h3>
+                    {% if user.is_authenticated %}
+                        <form method="post" action="{% url 'comment_create' post.pk %}">
+                            {% csrf_token %}
+                            {{ comment_form.as_p }}
+                            <button class="community-button" type="submit">Изпрати</button>
+                        </form>
+                    {% else %}
+                        <p><a href="{% url 'login' %}">Влез в профила си</a>, за да коментираш.</p>
+                    {% endif %}
+                </div>
             </section>
         </article>
     </div>

@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Post
+from .models import Comment, Post
 
 
 class PostForm(forms.ModelForm):
@@ -24,3 +24,26 @@ class PostForm(forms.ModelForm):
         if len(title) < 5:
             raise forms.ValidationError("Заглавието трябва да е поне 5 символа.")
         return title
+
+
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
+        fields = ("body",)
+        labels = {
+            "body": "",
+        }
+        widgets = {
+            "body": forms.Textarea(
+                attrs={
+                    "rows": 4,
+                    "placeholder": "Напиши коментар...",
+                }
+            ),
+        }
+
+    def clean_body(self):
+        body = self.cleaned_data["body"].strip()
+        if len(body) < 3:
+            raise forms.ValidationError("Коментарът трябва да е поне 3 символа.")
+        return body
