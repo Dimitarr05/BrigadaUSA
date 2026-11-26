@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Моите пътувания | BrigadaUSA{% endblock %}
+
+{% block content %}
+<section class="trips-page">
+    <div class="container">
+        <div class="community-heading">
+            <div>
+                <p class="eyebrow">ЕКСКУРЗИИ</p>
+                <h1 class="page-title">Моите пътувания</h1>
+                <p class="page-intro">Събери идеите и плановете си за пътуване на едно място.</p>
+            </div>
+            <a class="community-button" href="{% url 'trip_create' %}">Добави пътуване</a>
+        </div>
+
+        <div class="trip-list">
+            {% for trip in trips %}
+                <article class="trip-card">
+                    <div class="trip-card-heading">
+                        <div>
+                            <p class="trip-dates">{{ trip.start_date|date:"j M Y" }} – {{ trip.end_date|date:"j M Y" }}</p>
+                            <h2>{{ trip.destination }}</h2>
+                        </div>
+                        <span>{{ trip.get_status_display }}</span>
+                    </div>
+                    {% if trip.notes %}<p class="trip-notes">{{ trip.notes|linebreaksbr }}</p>{% endif %}
+                    <div class="trip-actions">
+                        <a href="{% url 'trip_update' trip.pk %}">Редакция</a>
+                        <a href="{% url 'trip_delete' trip.pk %}">Изтрий</a>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="budget-empty">
+                    <h2>Още нямаш пътувания</h2>
+                    <p>Добави дестинация, която искаш да посетиш.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
