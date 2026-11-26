@@ -849,7 +849,8 @@ h3 {
 }
 
 .community-form-panel input,
-.community-form-panel textarea {
+.community-form-panel textarea,
+.community-form-panel select {
     width: 100%;
     padding: 11px;
     border: 1px solid var(--line);
@@ -900,6 +901,119 @@ h3 {
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
+}
+
+.budget-page {
+    min-height: 70vh;
+    padding: 64px 0 86px;
+    background: #f8fbfd;
+}
+
+.budget-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.budget-summary div {
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.budget-summary span {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.budget-summary strong {
+    color: var(--blue-dark);
+    font-size: 23px;
+}
+
+.budget-list {
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.budget-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.budget-row:last-child {
+    border-bottom: 0;
+}
+
+.budget-row-main,
+.budget-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.budget-kind {
+    min-width: 75px;
+    padding: 7px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    text-align: center;
+}
+
+.income-kind {
+    color: #187b56;
+    background: #e5f6ed;
+}
+
+.expense-kind {
+    color: #b54c37;
+    background: var(--orange-soft);
+}
+
+.budget-row h2 {
+    margin-bottom: 5px;
+    color: var(--blue-dark);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.budget-row p {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.budget-row-actions strong {
+    color: var(--blue-dark);
+    font-size: 14px;
+}
+
+.budget-row-actions a {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.budget-empty {
+    padding: 38px 20px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.budget-empty h2 {
+    color: var(--blue-dark);
+}
+
+.budget-form-panel select {
+    background: #fff;
 }
 
 .account-page {
@@ -1091,6 +1205,27 @@ h3 {
 
     .community-page {
         padding: 48px 0 64px;
+    }
+
+    .budget-page {
+        padding: 48px 0 64px;
+    }
+
+    .budget-summary {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .budget-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        padding: 17px;
+    }
+
+    .budget-row-actions {
+        width: 100%;
+        justify-content: space-between;
     }
 
     .community-heading {

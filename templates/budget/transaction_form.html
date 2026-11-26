@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Редакция на запис{% else %}Нов запис{% endif %} | Моят бюджет{% endblock %}
+
+{% block content %}
+<section class="budget-page">
+    <div class="container">
+        <div class="community-form-panel budget-form-panel">
+            <p class="eyebrow">МОЯТ БЮДЖЕТ</p>
+            <h1 class="page-title">{% if object %}Редактирай записа{% else %}Добави запис{% endif %}</h1>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="community-form-actions">
+                    <button class="community-button" type="submit">Запази</button>
+                    <a class="cancel-link" href="{% url 'budget_list' %}">Отказ</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

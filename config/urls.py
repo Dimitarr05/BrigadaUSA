@@ -22,6 +22,7 @@ from .views import home
 urlpatterns = [
     path('', home, name='home'),
     path('accounts/', include('accounts.urls')),
+    path('budget/', include('budget.urls')),
     path('jobs/', include('jobs.urls')),
     path('community/', include('community.urls')),
     path('admin/', admin.site.urls),
