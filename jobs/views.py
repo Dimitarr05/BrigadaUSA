@@ -4,6 +4,7 @@ from django.shortcuts import get_object_or_404, redirect
 from django.views import View
 from django.views.generic import DetailView, ListView
 
+from .forms import JobSearchForm
 from .models import JobOffer, SavedJob
 
 
@@ -12,10 +13,21 @@ class JobOfferListView(ListView):
     template_name = "jobs/job_list.html"
     context_object_name = "job_offers"
 
+    def get_search_form(self):
+        if not hasattr(self, "search_form"):
+            self.search_form = JobSearchForm(self.request.GET or None)
+        return self.search_form
+
     def get_queryset(self):
         queryset = JobOffer.objects.filter(is_active=True)
-        search_query = self.request.GET.get("q", "")
-        category = self.request.GET.get("category", "")
+        form = self.get_search_form()
+
+        if form.is_valid():
+            search_query = form.cleaned_data["q"]
+            category = form.cleaned_data["category"]
+        else:
+            search_query = ""
+            category = ""
 
         if search_query:
             queryset = queryset.filter(
@@ -32,7 +44,7 @@ class JobOfferListView(ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["categories"] = JobOffer.CATEGORY_CHOICES
+        context["search_form"] = self.get_search_form()
         if self.request.user.is_authenticated:
             context["saved_job_ids"] = list(
                 SavedJob.objects.filter(user=self.request.user).values_list(

@@ -11,17 +11,12 @@
 
         <form class="job-search" method="get">
             <label>
-                <span>Позиция или град</span>
-                <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Например: сервитьор, Miami">
+                {{ search_form.q.label_tag }}
+                {{ search_form.q }}
             </label>
             <label>
-                <span>Вид работа</span>
-                <select name="category">
-                    <option value="">Всички видове</option>
-                    {% for value, label in categories %}
-                        <option value="{{ value }}" {% if request.GET.category == value %}selected{% endif %}>{{ label }}</option>
-                    {% endfor %}
-                </select>
+                {{ search_form.category.label_tag }}
+                {{ search_form.category }}
             </label>
             <button class="search-button" type="submit">Търси</button>
         </form>
