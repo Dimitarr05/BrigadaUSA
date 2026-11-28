@@ -1,4 +1,4 @@
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestMixin
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
@@ -24,10 +24,11 @@ class PostDetailView(DetailView):
         return context
 
 
-class CommentCreateView(LoginRequiredMixin, CreateView):
+class CommentCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = Comment
     form_class = CommentForm
     template_name = "community/post_detail.html"
+    permission_required = "community.add_comment"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -44,10 +45,11 @@ class CommentCreateView(LoginRequiredMixin, CreateView):
         return self.object.post.get_absolute_url()
 
 
-class PostCreateView(LoginRequiredMixin, CreateView):
+class PostCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = Post
     form_class = PostForm
     template_name = "community/post_form.html"
+    permission_required = "community.add_post"
 
     def form_valid(self, form):
         form.instance.author = self.request.user
@@ -56,16 +58,21 @@ class PostCreateView(LoginRequiredMixin, CreateView):
 
 class PostOwnerMixin(LoginRequiredMixin, UserPassesTestMixin):
     def test_func(self):
-        return self.get_object().author_id == self.request.user.id
+        return (
+            self.get_object().author_id == self.request.user.id
+            or self.request.user.has_perm(self.permission_required)
+        )
 
 
 class PostUpdateView(PostOwnerMixin, UpdateView):
     model = Post
     form_class = PostForm
     template_name = "community/post_form.html"
+    permission_required = "community.change_post"
 
 
 class PostDeleteView(PostOwnerMixin, DeleteView):
     model = Post
     template_name = "community/post_confirm_delete.html"
     success_url = reverse_lazy("post_list")
+    permission_required = "community.delete_post"
