@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load budget_tags %}
 
 {% block title %}Моят бюджет | BrigadaUSA{% endblock %}
 
@@ -15,9 +16,9 @@
         </div>
 
         <div class="budget-summary">
-            <div><span>Приходи: </span><strong style="color: blue">{{ income_total|floatformat:2 }} $</strong></div>
-            <div><span>Разходи: </span><strong style="color: red">{{ expense_total|floatformat:2 }} $</strong></div>
-            <div><span>Остатък: </span><strong style="color: green">{{ balance|floatformat:2 }} $</strong></div>
+            <div><span>Приходи: </span><strong style="color: blue">{{ income_total|dollars }}</strong></div>
+            <div><span>Разходи: </span><strong style="color: red">{{ expense_total|dollars }}</strong></div>
+            <div><span>Остатък: </span><strong style="color: green">{{ balance|dollars }}</strong></div>
         </div>
 
         <div class="budget-list">
@@ -33,7 +34,7 @@
                         </div>
                     </div>
                     <div class="budget-row-actions">
-                        <strong>{{ transaction.amount|floatformat:2 }} $</strong>
+                        <strong>{{ transaction.amount|dollars }}</strong>
                         <a href="{% url 'transaction_update' transaction.pk %}">Редактирай</a>
                         <a href="{% url 'transaction_delete' transaction.pk %}">Изтрий</a>
                     </div>
