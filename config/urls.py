@@ -19,6 +19,9 @@ from django.urls import include, path
 
 from .views import home
 
+handler404 = 'config.views.page_not_found'
+handler500 = 'config.views.server_error'
+
 urlpatterns = [
     path('', home, name='home'),
     path('accounts/', include('accounts.urls')),
