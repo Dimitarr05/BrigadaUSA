@@ -6,13 +6,15 @@ from .models import Comment, Post
 class PostForm(forms.ModelForm):
     class Meta:
         model = Post
-        fields = ("title", "body")
+        fields = ("title", "body", "image")
         labels = {
             "title": "Заглавие",
             "body": "Текст на публикацията",
+            "image": "Снимка",
         }
         help_texts = {
             "title": "Избери кратко и ясно заглавие.",
+            "image": "Снимката не е задължителна.",
         }
         widgets = {
             "title": forms.TextInput(attrs={"placeholder": "За какво ще пишеш?"}),

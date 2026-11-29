@@ -9,6 +9,9 @@
         <article class="community-detail">
             <p class="post-meta">{{ post.author.display_name|default:post.author.username }} · {{ post.created_at|date:"j M Y, H:i" }}</p>
             <h1 class="page-title">{{ post.title }}</h1>
+            {% if post.image %}
+                <img class="post-image" src="{{ post.image.url }}" alt="{{ post.title }}">
+            {% endif %}
             <div class="post-body">{{ post.body|linebreaks }}</div>
             <p class="post-reactions">{{ post.likes.count }} харесвания · {{ post.comments.count }} коментар/а</p>
 

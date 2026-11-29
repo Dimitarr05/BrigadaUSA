@@ -24,6 +24,7 @@ The current version is being built step by step for the Django Advanced project.
 - User registration, login and logout
 - Public seasonal job offers and saved offers
 - Community posts and comments
+- Optional photos on community posts
 - Personal income and expense records
 - Personal trip plans
 - Public, read-only JSON API for active job offers

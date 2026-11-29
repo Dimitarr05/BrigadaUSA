@@ -11,6 +11,7 @@ class Post(models.Model):
     )
     title = models.CharField(max_length=120)
     body = models.TextField()
+    image = models.ImageField(upload_to="community/", blank=True)
     likes = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
         blank=True,
