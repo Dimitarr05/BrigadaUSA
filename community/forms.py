@@ -4,6 +4,8 @@ from .models import Comment, Post
 
 
 class PostForm(forms.ModelForm):
+    author_name = forms.CharField(label="Автор", disabled=True, required=False)
+
     class Meta:
         model = Post
         fields = ("title", "body", "image")
@@ -29,6 +31,8 @@ class PostForm(forms.ModelForm):
 
 
 class CommentForm(forms.ModelForm):
+    author_name = forms.CharField(label="Автор", disabled=True, required=False)
+
     class Meta:
         model = Comment
         fields = ("body",)

@@ -20,7 +20,10 @@ class PostDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["comment_form"] = CommentForm()
+        author_name = ""
+        if self.request.user.is_authenticated:
+            author_name = self.request.user.display_name or self.request.user.username
+        context["comment_form"] = CommentForm(initial={"author_name": author_name})
         return context
 
 
@@ -36,6 +39,11 @@ class CommentCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView)
         context["comment_form"] = context["form"]
         return context
 
+    def get_initial(self):
+        initial = super().get_initial()
+        initial["author_name"] = self.request.user.display_name or self.request.user.username
+        return initial
+
     def form_valid(self, form):
         form.instance.post = get_object_or_404(Post, pk=self.kwargs["post_pk"])
         form.instance.author = self.request.user
@@ -50,6 +58,11 @@ class PostCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     form_class = PostForm
     template_name = "community/post_form.html"
     permission_required = "community.add_post"
+
+    def get_initial(self):
+        initial = super().get_initial()
+        initial["author_name"] = self.request.user.display_name or self.request.user.username
+        return initial
 
     def form_valid(self, form):
         form.instance.author = self.request.user
@@ -69,6 +82,12 @@ class PostUpdateView(PostOwnerMixin, UpdateView):
     form_class = PostForm
     template_name = "community/post_form.html"
     permission_required = "community.change_post"
+
+    def get_initial(self):
+        initial = super().get_initial()
+        author = self.object.author
+        initial["author_name"] = author.display_name or author.username
+        return initial
 
 
 class PostDeleteView(PostOwnerMixin, DeleteView):
