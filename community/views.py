@@ -1,6 +1,7 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestMixin
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
+from django.views import View
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
 from .forms import CommentForm, PostForm
@@ -23,8 +24,23 @@ class PostDetailView(DetailView):
         author_name = ""
         if self.request.user.is_authenticated:
             author_name = self.request.user.display_name or self.request.user.username
+            context["user_likes_post"] = self.object.likes.filter(
+                pk=self.request.user.pk
+            ).exists()
         context["comment_form"] = CommentForm(initial={"author_name": author_name})
         return context
+
+
+class PostLikeView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        post = get_object_or_404(Post, pk=pk)
+
+        if post.likes.filter(pk=request.user.pk).exists():
+            post.likes.remove(request.user)
+        else:
+            post.likes.add(request.user)
+
+        return redirect(post.get_absolute_url())
 
 
 class CommentCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):

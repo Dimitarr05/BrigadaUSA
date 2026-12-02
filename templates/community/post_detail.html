@@ -14,6 +14,16 @@
             {% endif %}
             <div class="post-body">{{ post.body|linebreaks }}</div>
             <p class="post-reactions">{{ post.likes.count }} харесвания · {{ post.comments.count }} коментар/а</p>
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'post_like' post.pk %}">
+                    {% csrf_token %}
+                    <button class="community-button" type="submit">
+                        {% if user_likes_post %}Премахни харесването{% else %}Харесай публикацията{% endif %}
+                    </button>
+                </form>
+            {% else %}
+                <p><a href="{% url 'login' %}">Влез в профила си</a>, за да харесаш публикацията.</p>
+            {% endif %}
 
             {% if user == post.author %}
                 <div class="post-owner-actions">
