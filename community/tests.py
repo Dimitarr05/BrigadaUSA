@@ -1,4 +1,4 @@
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.urls import reverse
@@ -6,6 +6,7 @@ from django.urls import reverse
 from .models import Post
 
 
+@override_settings(CELERY_TASK_ALWAYS_EAGER=True)
 class CommunityPermissionTests(TestCase):
     def setUp(self):
         self.member_group = Group.objects.get(name="Участници")

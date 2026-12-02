@@ -29,6 +29,7 @@ The current version is being built step by step for the Django Advanced project.
 - Personal trip plans
 - Public, read-only JSON API for active job offers
 - Participant and moderator groups with different permissions
+- A welcome email sent through a background task after registration
 
 The wider product concept above describes the future direction. Features such as chat, events, travel bookings and live location are not part of the current exam scope.
 
@@ -47,6 +48,8 @@ The wider product concept above describes the future direction. Features such as
 - Python 3.9 or newer
 - Django 4.2.30
 - Django REST Framework 3.16.1
+- Celery 5.6.3 with Redis
+- Redis 7
 
 ## Local setup
 
@@ -67,13 +70,38 @@ source .env
 set +a
 ```
 
-Then set up the database and start the site:
+Set up the database and create an admin account:
 
 ```bash
 python manage.py migrate
 python manage.py createsuperuser
+```
+
+Start Redis:
+
+```bash
+docker compose up -d redis
+```
+
+In one terminal, load `.env` and start the Celery worker:
+
+```bash
+set -a
+source .env
+set +a
+celery -A config worker -l INFO
+```
+
+In a second terminal, load `.env` and start the site:
+
+```bash
+set -a
+source .env
+set +a
 python manage.py runserver
 ```
+
+The registration email is printed in the worker terminal during local development.
 
 The site runs at `http://127.0.0.1:8000/`. The Django admin is at `http://127.0.0.1:8000/admin/`.
 

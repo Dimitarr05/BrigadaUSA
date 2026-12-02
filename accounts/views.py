@@ -3,6 +3,7 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView
 
 from .forms import RegisterForm
+from .tasks import send_welcome_email
 
 # Create your views here.
 
@@ -15,4 +16,5 @@ class RegisterView(CreateView):
         response = super().form_valid(form)
         member_group = Group.objects.get(name="Участници")
         self.object.groups.add(member_group)
+        send_welcome_email.delay(self.object.pk)
         return response
