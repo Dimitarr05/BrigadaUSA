@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %} Моят профил | BrigadaUSA{% endblock %}
+
+{% block content %}
+<section class="community-page">
+    <div class="container">
+        <a class="back-link" href="{% url 'post_list' %}">← Към общността</a>
+        <div class="community-heading">
+            <div>
+                <p class="eyebrow">МОЯТ ПРОФИЛ</p>
+                <h1 class="page-title">{{ profile.display_name|default:profile.username }}</h1>
+                <p class="page-intro">Публикации: {{ posts.count }}</p>
+            </div>
+        </div>
+
+        <div class="community-post-list">
+            {% for post in posts %}
+                <article class="community-post">
+                    <p class="post-meta">{{ post.created_at|date:"j M Y" }}</p>
+                    <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+                    <p class="post-preview">{{ post.body|truncatewords:35 }}</p>
+                </article>
+            {% empty %}
+                <div class="community-empty">
+                    <h2>Още няма публикации</h2>
+                    <p>Публикациите на участника ще се показват тук.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

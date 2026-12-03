@@ -7,7 +7,7 @@
     <div class="container">
         <a class="back-link" href="{% url 'post_list' %}">← Всички публикации</a>
         <article class="community-detail">
-            <p class="post-meta">{{ post.author.display_name|default:post.author.username }} · {{ post.created_at|date:"j M Y, H:i" }}</p>
+            <p class="post-meta"><a href="{% url 'profile_detail' post.author.username %}">{{ post.author.display_name|default:post.author.username }}</a> · {{ post.created_at|date:"j M Y, H:i" }}</p>
             <h1 class="page-title">{{ post.title }}</h1>
             {% if post.image %}
                 <img class="post-image" src="{{ post.image.url }}" alt="{{ post.title }}">
@@ -36,7 +36,7 @@
                 <h2>Коментари</h2>
                 {% for comment in post.comments.all %}
                     <article class="post-comment">
-                        <p class="post-meta">{{ comment.author.display_name|default:comment.author.username }} · {{ comment.created_at|date:"j M Y, H:i" }}</p>
+                        <p class="post-meta"><a href="{% url 'profile_detail' comment.author.username %}">{{ comment.author.display_name|default:comment.author.username }}</a> · {{ comment.created_at|date:"j M Y, H:i" }}</p>
                         <div>{{ comment.body|linebreaks }}</div>
                     </article>
                 {% empty %}

@@ -30,6 +30,7 @@ urlpatterns = [
     path('budget/', include('budget.urls')),
     path('jobs/', include('jobs.urls')),
     path('community/', include('community.urls')),
+    path('profiles/', include('profiles.urls')),
     path('trips/', include('trips.urls')),
     path('api/jobs/', include('jobs.api_urls')),
     path('admin/', admin.site.urls),
