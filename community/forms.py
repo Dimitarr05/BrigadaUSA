@@ -8,7 +8,7 @@ class PostForm(forms.ModelForm):
 
     class Meta:
         model = Post
-        fields = ("title", "body", "image")
+        fields = ("author_name", "title", "body", "image")
         labels = {
             "title": "Заглавие",
             "body": "Текст на публикацията",
@@ -35,7 +35,7 @@ class CommentForm(forms.ModelForm):
 
     class Meta:
         model = Comment
-        fields = ("body",)
+        fields = ("author_name", "body")
         labels = {
             "body": "",
         }

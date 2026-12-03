@@ -46,25 +46,25 @@ The wider product concept above describes the future direction. Features such as
 
 ## Requirements
 
-- Python 3.9 or newer
-- Django 4.2.30
-- Django REST Framework 3.16.1
+- Python 3.12 or newer
+- Django 6.1.4
+- Django REST Framework 3.18.3
 - Celery 5.6.3 with Redis
 - python-dotenv 1.2.1
 - Redis 7
 
 ## Local setup
 
-Create a virtual environment, install the packages and prepare the environment file:
+Install Python 3.12 or newer first. From the project folder, create a virtual environment, install the packages and prepare the environment file:
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 cp -n .env.example .env
 ```
 
-Open `.env` and replace the example `SECRET_KEY` with a private value. Django loads the values from `.env` when the project starts.
+If `.venv` already exists and was created with an older Python version, remove it and create it again with Python 3.12. Open `.env` and replace the example `SECRET_KEY` with a private value. Django loads the values from `.env` when the project starts.
 
 Set up the database and create an admin account:
 
@@ -94,6 +94,14 @@ python manage.py runserver
 The registration email is printed in the worker terminal during local development.
 
 The site runs at `http://127.0.0.1:8000/`. The Django admin is at `http://127.0.0.1:8000/admin/`.
+
+## Tests
+
+Run the project tests from the project folder with the virtual environment active:
+
+```bash
+python manage.py test
+```
 
 ## API
 
