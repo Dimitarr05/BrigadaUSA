@@ -30,6 +30,7 @@ The current version is being built step by step for the Django Advanced project.
 - Public, read-only JSON API for active job offers
 - Participant and moderator groups with different permissions
 - A welcome email sent through a background task after registration
+- Public participant profiles with editable display names
 
 The wider product concept above describes the future direction. Features such as chat, events, travel bookings and live location are not part of the current exam scope.
 
@@ -40,7 +41,7 @@ The wider product concept above describes the future direction. Features such as
 - `community` handles posts and comments.
 - `groups` creates the participant and moderator groups.
 - `jobs` handles job offers, saved offers and the API.
-- `profiles` is reserved for participant profiles in the full product concept.
+- `profiles` displays participant profiles and allows users to edit their display name.
 - `trips` handles personal trip plans.
 
 ## Requirements
@@ -49,6 +50,7 @@ The wider product concept above describes the future direction. Features such as
 - Django 4.2.30
 - Django REST Framework 3.16.1
 - Celery 5.6.3 with Redis
+- python-dotenv 1.2.1
 - Redis 7
 
 ## Local setup
@@ -62,13 +64,7 @@ pip install -r requirements.txt
 cp -n .env.example .env
 ```
 
-Open `.env` and replace the example `SECRET_KEY` with a private value. Load the variables in the terminal:
-
-```bash
-set -a
-source .env
-set +a
-```
+Open `.env` and replace the example `SECRET_KEY` with a private value. Django loads the values from `.env` when the project starts.
 
 Set up the database and create an admin account:
 
@@ -83,21 +79,15 @@ Start Redis:
 docker compose up -d redis
 ```
 
-In one terminal, load `.env` and start the Celery worker:
+In one terminal, start the Celery worker:
 
 ```bash
-set -a
-source .env
-set +a
 celery -A config worker -l INFO
 ```
 
-In a second terminal, load `.env` and start the site:
+In a second terminal, start the site:
 
 ```bash
-set -a
-source .env
-set +a
 python manage.py runserver
 ```
 

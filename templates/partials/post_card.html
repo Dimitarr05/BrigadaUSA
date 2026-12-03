@@ -1,0 +1,9 @@
+<article class="community-post">
+    <p class="post-meta"><a href="{% url 'profile_detail' post.author.username %}">{{ post.author.display_name|default:post.author.username }}</a> · {{ post.created_at|date:"j M Y" }}</p>
+    <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+    <p class="post-preview">{{ post.body|truncatewords:35 }}</p>
+    <div class="post-list-footer">
+        <a href="{% url 'post_detail' post.pk %}">Отвори публикацията</a>
+        <span>{{ post.likes.count }} харесвания · {{ post.comments.count }} коментара</span>
+    </div>
+</article>

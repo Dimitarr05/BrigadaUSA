@@ -38,6 +38,18 @@ a {
     background: #fff;
 }
 
+.site-messages {
+    padding-top: 16px;
+}
+
+.site-message {
+    margin: 0 0 10px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    color: #70430b;
+    background: #fff4d8;
+}
+
 .nav {
     display: flex;
     min-height: 76px;
@@ -1223,15 +1235,33 @@ h3 {
 
     .nav {
         min-height: 68px;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 0;
     }
 
     .nav-links {
-        display: none;
+        order: 3;
+        flex-basis: 100%;
+        gap: 20px;
+        overflow-x: auto;
+        padding: 4px 0 8px;
+        font-size: 12px;
+        white-space: nowrap;
+        scrollbar-width: thin;
     }
 
     .nav-account {
+        margin-left: auto;
         gap: 11px;
         font-size: 12px;
+    }
+
+    .nav-user {
+        max-width: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     .nav-button {
