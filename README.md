@@ -19,7 +19,7 @@ The community is intended for students who are preparing for the program, living
 
 ## Current SoftUni project scope
 
-The current version is being built step by step for the Django Advanced project. It follows the project requirements and uses the Django topics covered in the course. The current features are:
+The current version was developed as an individual project for the Django Advanced course at SoftUni. It demonstrates the practical application of Django, Django REST Framework, authentication, permissions, asynchronous processing, automated testing and modular application architecture. It follows the project requirements and uses the Django topics covered in the course. The current features are:
 
 - User registration, login and logout
 - Public seasonal job offers and saved offers
@@ -40,7 +40,7 @@ The wider product concept above describes the future direction. Features such as
 - `community` handles posts and comments.
 - `groups` creates the participant and moderator groups.
 - `jobs` handles job offers, saved offers and the API.
-- `profiles` is reserved for participant profiles in the full product concept.
+- `profiles` handles participant profile pages, profile updates and user-related content.
 - `trips` handles personal trip plans.
 
 ## Requirements
@@ -50,6 +50,13 @@ The wider product concept above describes the future direction. Features such as
 - Django REST Framework 3.16.1
 - Celery 5.6.3 with Redis
 - Redis 7
+
+## Running tests:
+Run the automated test suite with:
+
+``python manage.py test``
+
+The project includes 15 automated tests covering job listings, API endpoints, saved offers, user registration, community posts and access permissions.
 
 ## Local setup
 
