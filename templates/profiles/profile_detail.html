@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %} Моят профил | BrigadaUSA{% endblock %}
+{% block title %}Профилът на {{ profile.display_name|default:profile.username }} | BrigadaUSA{% endblock %}
 
 {% block content %}
 <section class="community-page">
@@ -8,10 +8,13 @@
         <a class="back-link" href="{% url 'post_list' %}">← Към общността</a>
         <div class="community-heading">
             <div>
-                <p class="eyebrow">МОЯТ ПРОФИЛ</p>
+                <p class="eyebrow">ПРОФИЛ НА УЧАСТНИК</p>
                 <h1 class="page-title">{{ profile.display_name|default:profile.username }}</h1>
                 <p class="page-intro">Публикации: {{ posts.count }}</p>
             </div>
+            {% if user == profile %}
+                <a class="community-button" href="{% url 'profile_update' %}">Редактирай профила</a>
+            {% endif %}
         </div>
 
         <div class="community-post-list">

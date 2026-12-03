@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Редакция на профила | BrigadaUSA{% endblock %}
+
+{% block content %}
+<section class="community-page">
+    <div class="container">
+        <div class="community-form-panel">
+            <p class="eyebrow">МОЯТ ПРОФИЛ</p>
+            <h1 class="page-title">Редактирай профила</h1>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="community-form-actions">
+                    <button class="community-button" type="submit">Запази</button>
+                    <a class="cancel-link" href="{% url 'profile_detail' user.username %}">Отказ</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
